@@ -1,12 +1,16 @@
 from pathlib import Path
+from urllib.parse import urlparse
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from app.config import settings
-from app.database import Base, engine
+from app.database import Base, engine, database_url
 from app.routers import auth, projects, software, messages, settings as site_settings, analytics, uploads
 from app.seed import seed_initial_data
+
+_parsed_db = urlparse(database_url)
+print(f"[Startup] Initializing database scheme={_parsed_db.scheme} host={_parsed_db.hostname or 'local-sqlite'}", flush=True)
 
 # Create database tables
 Base.metadata.create_all(bind=engine)

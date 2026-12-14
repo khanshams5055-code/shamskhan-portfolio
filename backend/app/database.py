@@ -6,6 +6,8 @@ from app.config import settings
 
 def _normalize_database_url(raw_url: str) -> str:
     url = raw_url.strip().strip('"').strip("'")
+    if url.startswith("DATABASE_URL="):
+        url = url[len("DATABASE_URL="):].strip().strip('"').strip("'")
     if url.startswith("psql "):
         url = url[5:].strip().strip('"').strip("'")
     if url.startswith("postgres://"):
