@@ -64,7 +64,7 @@ def seed_initial_data():
             "contact_email": "Khanshams5055@gmail.com",
             "contact_phone": "+91 9604603977",
             "whatsapp_number": "+91 9604603977",
-            "github_url": "https://github.com/shamskhan-ai",
+            "github_url": "https://github.com/khanshams5055-code",
             "linkedin_url": "https://linkedin.com/in/shamskhan-ai",
             "twitter_url": "https://x.com/shamskhan_ai",
             "profile_image_url": "",
@@ -76,6 +76,8 @@ def seed_initial_data():
             existing_setting = db.query(SiteSetting).filter(SiteSetting.key == k).first()
             if not existing_setting:
                 db.add(SiteSetting(key=k, value=str(v)))
+            elif k == "github_url" and existing_setting.value == "https://github.com/shamskhan-ai":
+                existing_setting.value = "https://github.com/khanshams5055-code"
         db.commit()
 
         # 4. Seed Impressive Projects (if empty)
@@ -230,6 +232,53 @@ def seed_initial_data():
                 ))
             db.commit()
             print("[Seed] Sample projects successfully created.")
+
+        # 4b. Seed Shams Khan's flagship project GenzyBot once (idempotent)
+        genzybot_seeded = db.query(SiteSetting).filter(SiteSetting.key == "seeded_genzybot_v1").first()
+        if not genzybot_seeded:
+            if not db.query(Project).filter(Project.slug == "genzybot-ai-platform").first():
+                genzybot_project = Project(
+                    title="GenzyBot: Autonomous AI Agent Studio & Neural Voice Telephony",
+                    slug="genzybot-ai-platform",
+                    summary="Enterprise visual AI agent builder and multi-courier logistics platform featuring PostgreSQL pgvector RAG, WhatsApp Cloud API automation, and 480ms neural voice telephony.",
+                    description=(
+                        "GenzyBot Studio is an enterprise autonomous AI agent & chatbot development platform built to help businesses design agent logic, ground responses in business knowledge, and deploy across Web, WhatsApp, and AI Phone Calling.\n\n"
+                        "Core Architecture & Engineering:\n"
+                        "• Visual Agent Studio & ReAct Loop: Supports drag-and-drop conversational flows, conditional branching, and code-level customization with autonomous tool execution.\n"
+                        "• Zero-Hallucination pgvector RAG: Ingests PDFs, websites (BeautifulSoup4 crawler), spreadsheets, and structured business data using 500-token recursive chunking (50-token overlap) and 1,536-dimensional OpenAI Embeddings in PostgreSQL pgvector with source citations.\n"
+                        "• 480ms Neural Voice Telephony: Real-time Hinglish, Hindi, English, and 30+ language voice agents (Bolna Outbound & Vapi WebRTC) handling abandoned cart recovery, 30-second lead follow-ups, COD order confirmation, and mood detection.\n"
+                        "• Omnichannel & Logistics Suite: Official Meta WhatsApp Cloud API webhook automation, 1-line Shopify/WordPress/React embed widget, automated CRM lead capture, Delhivery & Shipmozo AWB courier tracking, Google OAuth 2.0, and Razorpay INR billing."
+                    ),
+                    category_id=cat_map.get("artificial-intelligence", 1),
+                    thumbnail_url="/projects/genzybot.png",
+                    live_demo_url="https://www.genzybot.in",
+                    github_url="https://github.com/khanshams5055-code/GenzyBotBuilder",
+                    download_url="",
+                    tech_stack="Python, FastAPI, React, PostgreSQL, pgvector, LLaMA-3.3-70B, Groq, OpenAI Embeddings, WhatsApp Cloud API, Bolna, Vapi, Razorpay",
+                    features=json.dumps([
+                        "Visual Agent Studio with autonomous ReAct reasoning loop and flow branching",
+                        "Zero-hallucination PostgreSQL pgvector RAG with 500-token chunking and citations",
+                        "480ms Neural Voice Telephony in Hinglish, Hindi & 30+ languages (Bolna & Vapi)",
+                        "Automated cart recovery calls, 30s lead follow-ups, and COD order verification",
+                        "Official Meta WhatsApp Cloud API webhooks, CRM lead capture & 1-line web widget",
+                        "Smart multi-courier AWB tracking (Delhivery & Shipmozo) with 99.98% uptime SLA"
+                    ]),
+                    status="Completed",
+                    is_featured=True,
+                    is_published=True,
+                    views_count=480,
+                )
+                db.add(genzybot_project)
+                db.flush()
+                db.add(ProjectImage(
+                    project_id=genzybot_project.id,
+                    image_url="/projects/genzybot.png",
+                    caption="GenzyBot Autonomous Studio Landing Page (www.genzybot.in)",
+                    sort_order=1,
+                ))
+            db.add(SiteSetting(key="seeded_genzybot_v1", value="true"))
+            db.commit()
+            print("[Seed] GenzyBot flagship project added cleanly.")
 
         # 5. Seed Software Hub Entry
         if db.query(Software).count() == 0:

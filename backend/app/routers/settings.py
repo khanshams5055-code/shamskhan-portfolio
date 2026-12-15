@@ -26,7 +26,7 @@ DEFAULT_SETTINGS = {
     "contact_email": "Khanshams5055@gmail.com",
     "contact_phone": "+91 9604603977",
     "whatsapp_number": "+91 9604603977",
-    "github_url": "https://github.com/shamskhan-ai",
+    "github_url": "https://github.com/khanshams5055-code",
     "linkedin_url": "https://linkedin.com/in/shamskhan-ai",
     "twitter_url": "https://x.com/shamskhan_ai",
     "profile_image_url": "",

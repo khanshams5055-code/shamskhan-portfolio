@@ -9,6 +9,10 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shamskhan-portfolio.vercel.app/projects/genzybot-ai-platform</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shamskhan-portfolio.vercel.app/software</loc>
     <priority>0.9</priority>
   </url>

@@ -219,7 +219,7 @@ class SiteSettingsDict(BaseModel):
     contact_email: str = "Khanshams5055@gmail.com"
     contact_phone: str = "+91 9604603977"
     whatsapp_number: str = "+91 9604603977"
-    github_url: str = "https://github.com/shamskhan-ai"
+    github_url: str = "https://github.com/khanshams5055-code"
     linkedin_url: str = "https://linkedin.com/in/shamskhan-ai"
     twitter_url: str = "https://x.com/shamskhan_ai"
     profile_image_url: Optional[str] = None
