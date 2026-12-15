@@ -29,6 +29,7 @@ DEFAULT_SETTINGS = {
     "github_url": "https://github.com/khanshams5055-code",
     "linkedin_url": "https://linkedin.com/in/shamskhan-ai",
     "twitter_url": "https://x.com/shamskhan_ai",
+    "instagram_url": "",
     "profile_image_url": "",
     "resume_url": "",
     "footer_text": "© 2026 Shams Khan. Built with cutting-edge AI & modern web engineering."

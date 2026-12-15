@@ -3,7 +3,7 @@ import {
   GraduationCap, Target, Compass,
   Mail, Download, Code2, ArrowRight
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from '../components/SocialIcons';
+import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
 import { ProfileShowcaseCard } from '../components/ProfileShowcaseCard';
 import { SiteSettings } from '../types';
 import { settingsApi, analyticsApi } from '../services/api';
@@ -94,6 +94,28 @@ export const AboutPage: React.FC = () => {
                     title="Twitter"
                   >
                     <TwitterIcon className="w-4 h-4" />
+                  </a>
+                )}
+                {settings?.instagram_url && (
+                  <a
+                    href={settings.instagram_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 hover:border-[#0F6254]/40 text-slate-600 dark:text-slate-300 hover:text-[#0F6254] dark:hover:text-emerald-400 transition-colors"
+                    title="Instagram"
+                  >
+                    <InstagramIcon className="w-4 h-4" />
+                  </a>
+                )}
+                {settings?.whatsapp_number && (
+                  <a
+                    href={`https://wa.me/${settings.whatsapp_number.replace(/[^0-9]/g, '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 hover:border-[#0F6254]/40 text-slate-600 dark:text-slate-300 hover:text-[#0F6254] dark:hover:text-emerald-400 transition-colors"
+                    title="WhatsApp"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
                   </a>
                 )}
                 {settings?.contact_email && (

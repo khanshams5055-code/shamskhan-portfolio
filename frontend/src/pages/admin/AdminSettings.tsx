@@ -375,13 +375,25 @@ export const AdminSettings: React.FC = () => {
               />
             </div>
 
-            <div className="space-y-1.5 sm:col-span-2">
+            <div className="space-y-1.5">
               <label className="text-xs font-mono text-slate-300">Twitter / X URL</label>
               <input
                 type="text"
                 name="twitter_url"
                 value={settings.twitter_url}
                 onChange={handleChange}
+                className="w-full px-4 py-2.5 rounded-xl glass-input text-white text-xs font-mono"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono text-slate-300">Instagram Profile URL</label>
+              <input
+                type="text"
+                name="instagram_url"
+                value={settings.instagram_url || ''}
+                onChange={handleChange}
+                placeholder="https://instagram.com/your_handle"
                 className="w-full px-4 py-2.5 rounded-xl glass-input text-white text-xs font-mono"
               />
             </div>

@@ -134,11 +134,22 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent('open-shams-ai', { detail: { mode: 'intake' } }))
+                }
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-[14px] font-semibold text-slate-800 dark:text-slate-100 bg-white/80 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-900/12 dark:border-white/15 transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Sparkles className="w-4 h-4 text-[#0D7A68] dark:text-emerald-400" />
+                <span>Start Project via AI</span>
+              </button>
+
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-[14px] font-semibold text-slate-800 dark:text-slate-100 bg-white/75 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-900/12 dark:border-white/15 transition-all duration-200 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl text-[14px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F6254] dark:hover:text-emerald-400 transition-colors"
               >
-                <span>Hire / Collaborate</span>
+                <span>Contact</span>
               </Link>
 
               {settings?.resume_url && (

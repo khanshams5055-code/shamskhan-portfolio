@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Shield, ArrowUpRight } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
 import { SiteSettings } from '../types';
 
 interface FooterProps {
@@ -64,6 +64,28 @@ export const Footer: React.FC<FooterProps> = ({ settings }) => {
                   title="Twitter / X"
                 >
                   <TwitterIcon className="w-4 h-4" />
+                </a>
+              )}
+              {settings?.instagram_url && (
+                <a
+                  href={settings.instagram_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-900/5 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-[#0F6254] dark:hover:text-emerald-400 hover:border-[#0F6254]/30 transition-colors"
+                  title="Instagram"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                </a>
+              )}
+              {settings?.whatsapp_number && (
+                <a
+                  href={`https://wa.me/${settings.whatsapp_number.replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-900/5 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-[#0F6254] dark:hover:text-emerald-400 hover:border-[#0F6254]/30 transition-colors"
+                  title="WhatsApp"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
                 </a>
               )}
               {settings?.contact_email && (

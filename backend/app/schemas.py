@@ -222,6 +222,7 @@ class SiteSettingsDict(BaseModel):
     github_url: str = "https://github.com/khanshams5055-code"
     linkedin_url: str = "https://linkedin.com/in/shamskhan-ai"
     twitter_url: str = "https://x.com/shamskhan_ai"
+    instagram_url: Optional[str] = ""
     profile_image_url: Optional[str] = None
     resume_url: Optional[str] = None
     footer_text: str = "© 2026 Shams Khan. Built with cutting-edge AI & modern web engineering."

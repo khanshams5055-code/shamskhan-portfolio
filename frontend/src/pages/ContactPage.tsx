@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Phone, Sparkles } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from '../components/SocialIcons';
+import { Mail, Sparkles } from 'lucide-react';
+import { GithubIcon, LinkedinIcon, TwitterIcon, InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
 import { ContactForm } from '../components/ContactForm';
 import { SiteSettings } from '../types';
 import { settingsApi, analyticsApi } from '../services/api';
@@ -73,15 +73,34 @@ export const ContactPage: React.FC = () => {
                     href={`https://wa.me/${settings.whatsapp_number.replace(/[^0-9]/g, '')}`}
                     target="_blank"
                     rel="noreferrer"
+                    className="flex items-center gap-4 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-500/20 hover:border-[#0F6254]/40 transition-all group"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-[#0D7A68] dark:text-emerald-400 flex-shrink-0 group-hover:scale-105 transition-transform">
+                      <WhatsAppIcon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">WHATSAPP CHAT / CALL</div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0F6254] dark:group-hover:text-emerald-400 transition-colors">
+                        {settings.whatsapp_number}
+                      </div>
+                    </div>
+                  </a>
+                )}
+
+                {settings?.instagram_url && (
+                  <a
+                    href={settings.instagram_url}
+                    target="_blank"
+                    rel="noreferrer"
                     className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-900/[0.07] dark:border-white/[0.08] hover:border-[#0F6254]/30 transition-all group"
                   >
                     <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-emerald-500/10 border border-[#0F6254]/15 dark:border-emerald-500/20 flex items-center justify-center text-[#0D7A68] dark:text-emerald-400 flex-shrink-0 group-hover:scale-105 transition-transform">
-                      <Phone className="w-5 h-5" />
+                      <InstagramIcon className="w-5 h-5" />
                     </div>
-                    <div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">WHATSAPP / CALL</div>
-                      <div className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0F6254] dark:group-hover:text-emerald-400 transition-colors">
-                        {settings.whatsapp_number}
+                    <div className="overflow-hidden">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">INSTAGRAM DM</div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0F6254] dark:group-hover:text-emerald-400 transition-colors truncate">
+                        {settings.instagram_url.replace(/^https?:\/\/(www\.)?/, '')}
                       </div>
                     </div>
                   </a>
@@ -134,22 +153,56 @@ export const ContactPage: React.FC = () => {
                       <TwitterIcon className="w-5 h-5" />
                     </a>
                   )}
+                  {settings?.instagram_url && (
+                    <a
+                      href={settings.instagram_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-900/5 dark:border-white/10 hover:border-[#0F6254]/30 text-slate-600 dark:text-slate-300 hover:text-[#0F6254] dark:hover:text-emerald-400 transition-colors"
+                      title="Instagram"
+                    >
+                      <InstagramIcon className="w-5 h-5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right: Working Contact Form */}
-          <div className="lg:col-span-7 rounded-3xl editorial-card p-6 sm:p-10">
-            <div className="mb-6">
-              <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
-                Send a Direct Message
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Your message is stored securely in the administrative inbox and delivered immediately.
-              </p>
+          {/* Right: Working Contact Form + AI Intake Banner */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="rounded-2xl editorial-card p-5 border border-[#0F6254]/20 dark:border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#0D7A68] dark:text-emerald-400 font-semibold">
+                  AI PROJECT CONCIERGE
+                </div>
+                <p className="text-sm text-slate-700 dark:text-slate-200 font-medium">
+                  Want help scoping your idea? Answer 5 quick AI-guided questions with examples.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  window.dispatchEvent(new CustomEvent('open-shams-ai', { detail: { mode: 'intake' } }))
+                }
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#0F6254] hover:bg-[#0B4D42] dark:bg-emerald-500 dark:text-slate-950 transition-all flex-shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Fill via AI Chat</span>
+              </button>
             </div>
-            <ContactForm />
+
+            <div className="rounded-3xl editorial-card p-6 sm:p-10">
+              <div className="mb-6">
+                <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+                  Send a Direct Message
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  Your message is stored securely in the administrative inbox and delivered immediately.
+                </p>
+              </div>
+              <ContactForm />
+            </div>
           </div>
         </div>
       </div>

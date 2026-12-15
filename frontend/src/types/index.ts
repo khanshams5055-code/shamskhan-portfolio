@@ -98,6 +98,7 @@ export interface SiteSettings {
   github_url: string;
   linkedin_url: string;
   twitter_url: string;
+  instagram_url?: string;
   profile_image_url?: string;
   resume_url?: string;
   footer_text: string;
