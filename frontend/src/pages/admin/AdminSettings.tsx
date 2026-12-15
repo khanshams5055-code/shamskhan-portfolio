@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Save, Upload, Plus, Trash2, CheckCircle2, AlertCircle,
-  Loader2, User, Globe, Mail, Phone, Code2, Sparkles
+  Save, Upload, Trash2, CheckCircle2, AlertCircle,
+  Loader2, User, Lock, Eye, EyeOff
 } from 'lucide-react';
 import { SiteSettings } from '../../types';
-import { settingsApi, uploadsApi } from '../../services/api';
+import { settingsApi, uploadsApi, authApi } from '../../services/api';
 
 export const AdminSettings: React.FC = () => {
   const [settings, setSettings] = useState<SiteSettings | null>(null);
@@ -14,6 +14,15 @@ export const AdminSettings: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [newSkill, setNewSkill] = useState('');
+
+  // Admin Password Change State
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPasswords, setShowPasswords] = useState(false);
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwSuccess, setPwSuccess] = useState<string | null>(null);
+  const [pwError, setPwError] = useState<string | null>(null);
 
   useEffect(() => {
     const loadSettings = async () => {
@@ -86,6 +95,34 @@ export const AdminSettings: React.FC = () => {
       setError('Failed to save settings');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwError(null);
+    setPwSuccess(null);
+
+    if (newPassword.length < 8) {
+      setPwError('New password must be at least 8 characters long.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwError('New password and confirm password do not match.');
+      return;
+    }
+
+    setPwSaving(true);
+    try {
+      const res = await authApi.changePassword(currentPassword, newPassword);
+      setPwSuccess(res.message || 'Password updated successfully!');
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (err: any) {
+      setPwError(err.response?.data?.detail || 'Failed to update password. Check your current password.');
+    } finally {
+      setPwSaving(false);
     }
   };
 
@@ -433,6 +470,101 @@ export const AdminSettings: React.FC = () => {
               <>
                 <Save className="w-4 h-4" />
                 <span>Save All Settings</span>
+              </>
+            )}
+          </button>
+        </div>
+      </form>
+
+      {/* Admin Security: Change Login Password */}
+      <form
+        onSubmit={handlePasswordChange}
+        className="rounded-3xl glass-panel p-6 sm:p-8 border border-emerald-500/20 space-y-6"
+      >
+        <div className="flex items-center justify-between border-b border-white/5 pb-3">
+          <h2 className="text-base font-bold text-white font-mono flex items-center gap-2">
+            <Lock className="w-4 h-4 text-emerald-400" />
+            <span>Admin Login Security (Change Password)</span>
+          </h2>
+          <button
+            type="button"
+            onClick={() => setShowPasswords((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-emerald-400"
+          >
+            {showPasswords ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            <span>{showPasswords ? 'Hide' : 'Show'}</span>
+          </button>
+        </div>
+
+        {pwSuccess && (
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-400" />
+            <span>{pwSuccess}</span>
+          </div>
+        )}
+
+        {pwError && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+            <span>{pwError}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-mono text-slate-300">Current Password</label>
+            <input
+              type={showPasswords ? 'text' : 'password'}
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="Current password"
+              className="w-full px-4 py-2.5 rounded-xl glass-input text-white text-xs font-mono"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-mono text-slate-300">New Password (min 8 chars)</label>
+            <input
+              type={showPasswords ? 'text' : 'password'}
+              required
+              minLength={8}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="New password"
+              className="w-full px-4 py-2.5 rounded-xl glass-input text-white text-xs font-mono"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-mono text-slate-300">Confirm New Password</label>
+            <input
+              type={showPasswords ? 'text' : 'password'}
+              required
+              minLength={8}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Confirm new password"
+              className="w-full px-4 py-2.5 rounded-xl glass-input text-white text-xs font-mono"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={pwSaving}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-xs font-mono text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition-all disabled:opacity-50"
+          >
+            {pwSaving ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Updating Password...</span>
+              </>
+            ) : (
+              <>
+                <Lock className="w-3.5 h-3.5" />
+                <span>Update Login Password</span>
               </>
             )}
           </button>
